@@ -153,7 +153,7 @@ function createView(viewport, scene) {
   };
 }
 
-export function mountGraph(viewport, scene, data, onSelect) {
+export function mountGraph(viewport, scene, data, onSelect, captions) {
   const drawing = svg('svg', { class: 'diagram-lines', width, 'aria-hidden': 'true' });
   const nodeLayer = document.createElement('div');
   scene.append(drawing, nodeLayer);
@@ -196,8 +196,18 @@ export function mountGraph(viewport, scene, data, onSelect) {
       if (goal.id === 'company') {
         [label.textContent, caption.textContent] = goal.title.split(' — ');
       }
-      button.append(label);
-      if (caption.textContent) button.append(caption);
+      if (captions.has(goal.id)) {
+        const line = document.createElement('span');
+        line.className = 'software-node-line';
+        const progress = document.createElement('small');
+        progress.textContent = captions.get(goal.id);
+        line.append(label, progress);
+        button.append(line);
+        button.setAttribute('aria-label', `${goal.title}, ${progress.textContent}`);
+      } else {
+        button.append(label);
+        if (caption.textContent) button.append(caption);
+      }
     }
     button.addEventListener('click', () => onSelect(goal.id));
     wrapper.append(button);

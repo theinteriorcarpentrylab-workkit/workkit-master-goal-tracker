@@ -1,4 +1,6 @@
 import { mountGraph } from './graph.js';
+import { mountProgress } from './progress-view.js';
+import { historyFor, round, softwareIds } from './progress-model.js';
 
 const statusLabels = {
   unassessed: 'Unassessed',
@@ -59,7 +61,7 @@ function calendarDate(date) {
   return dateFormat.format(new Date(date + 'T00:00:00Z'));
 }
 
-function render(data) {
+function render(data, progressData) {
   const organization = document.querySelector('#organization');
   const [brand, suffix] = data.organization.split(/ (?=Consultancy Services$)/);
   organization.replaceChildren(element('span', brand));
@@ -68,7 +70,16 @@ function render(data) {
   document.querySelector('#market').textContent = `First target market · ${data.firstTargetMarket}`;
 
   const byId = new Map(data.goals.map((goal) => [goal.id, goal]));
-  const diagram = mountGraph(document.querySelector('#diagram-viewport'), graph, data, (id) => select(id, true));
+  const captions = new Map(softwareIds.map((id) => {
+    const latest = historyFor(progressData.snapshots, id)[0];
+    if (!latest || !latest.overall.assessedStages) return [id, 'Unassessed'];
+    const prefix = latest.stages.some(({ kind }) => kind === 'estimated') ? '≈' : '';
+    const { completion, assessedPoints, availablePoints } = latest.overall;
+    const value = completion ?? round(100 * assessedPoints / availablePoints);
+    return [id, `${prefix}${value}%${completion === null ? ' recorded' : ''}`];
+  }));
+  const diagram = mountGraph(document.querySelector('#diagram-viewport'), graph, data, (id) => select(id, true), captions);
+  const progress = mountProgress(document.querySelector('#software-progress'), progressData, byId, (id) => select(id, true));
 
   function goalButton(id) {
     const button = makeButton(byId.get(id).title, 'connection-node');
@@ -133,7 +144,8 @@ function render(data) {
 
     detailsPanel.hidden = false;
     detailsPanel.scrollTop = 0;
-    if (navigate && mobileLayout.matches) {
+    progress.select(id, navigate);
+    if (navigate && !captions.has(id) && mobileLayout.matches) {
       heading.focus({ preventScroll: true });
       detailsPanel.scrollIntoView({ block: 'start' });
     }
@@ -145,9 +157,9 @@ function render(data) {
 }
 
 try {
-  const response = await fetch('./data/goals.json');
-  if (!response.ok) throw new Error('Unable to load goal data');
-  render(await response.json());
+  const responses = await Promise.all(['./data/goals.json', './data/progress.json'].map((url) => fetch(url)));
+  if (responses.some((response) => !response.ok)) throw new Error('Unable to load tracker data');
+  render(...await Promise.all(responses.map((response) => response.json())));
 } catch {
   message.textContent = 'The goal map could not load. Reload the page or contact the tracker owner.';
 }
