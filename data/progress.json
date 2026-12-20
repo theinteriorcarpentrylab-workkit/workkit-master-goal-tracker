@@ -642,6 +642,511 @@
       "notes": [
         "Stage estimates are approximate. Unknown stages are excluded from measured progress and keep the overall assessment incomplete."
       ]
+    },
+    {
+      "softwareId": "billing",
+      "assessedAt": "2026-12-20T12:58:53+05:30",
+      "stages": [
+        {
+          "kind": "estimated",
+          "value": 85,
+          "basis": "Architecture and release preparation are documented; later release work is still under review."
+        },
+        {
+          "kind": "estimated",
+          "value": 75,
+          "basis": "Billing and document screens are implemented; the latest UI revisions are still in draft review."
+        },
+        {
+          "kind": "estimated",
+          "value": 80,
+          "basis": "Average of the two original assessments. Core: The offline document workflow has an implemented baseline and a verified web release. Features: Quotations, revisions and document workflows have implementation evidence; newer UI and native actions are pending review."
+        },
+        {
+          "kind": "estimated",
+          "value": 60,
+          "basis": "There is evidence of backup and access checks; broader production onboarding acceptance remains open."
+        },
+        {
+          "kind": "estimated",
+          "value": 65,
+          "basis": "Focused repository tests and local route checks passed; physical devices and additional browsers remain unverified."
+        },
+        {
+          "kind": "estimated",
+          "value": 65,
+          "basis": "Web builds and Android bundle structural checks passed; later draft changes have not passed final release acceptance."
+        },
+        {
+          "kind": "assessed",
+          "value": 100,
+          "basis": "An earlier Billing web build was matched against the live site. This assesses website availability for that release."
+        },
+        {
+          "kind": "unassessed",
+          "value": null,
+          "basis": "No Google Play listing for this software was verified."
+        },
+        {
+          "kind": "unassessed",
+          "value": null,
+          "basis": "No PhonePe Indus Appstore listing for this software was verified."
+        },
+        {
+          "kind": "unassessed",
+          "value": null,
+          "basis": "No manually verified, deduplicated unique-user count is available."
+        }
+      ],
+      "overall": {
+        "assessedPoints": 53,
+        "availablePoints": 100,
+        "assessedStages": 7,
+        "completion": null
+      },
+      "evidence": [
+        "Billing development reviews and prior release verification establish an offline billing baseline and a live web release."
+      ],
+      "completedWork": [
+        "Offline document workflows, Web build, and structural Android bundle checks."
+      ],
+      "remainingWork": [
+        "Review the latest draft changes and verify sharing and printing on a physical phone."
+      ],
+      "nextActions": [
+        "Confirm the actual release and store listings for the reviewed version.",
+        "Verify an aggregate count of distinct users across all distribution channels."
+      ],
+      "blockers": [
+        "Latest draft review and mobile acceptance remain open."
+      ],
+      "notes": [
+        "Stage estimates are approximate. Unknown stages are excluded from measured progress and keep the overall assessment incomplete.",
+        "The live website assessment applies to the prior published build, not to the latest draft.",
+        "Revised framework applied on 2026-12-20T12:58:53+05:30. Existing assessment evidence was carried forward from 2026-12-20T12:28:23+05:30; changes in recorded points are caused by the stage weighting, not by new work."
+      ],
+      "stageVersion": "public-users-v2",
+      "uniqueUsers": null
+    },
+    {
+      "softwareId": "design",
+      "assessedAt": "2026-12-20T12:58:53+05:30",
+      "stages": [
+        {
+          "kind": "estimated",
+          "value": 80,
+          "basis": "The Design Studio roadmap and several implemented development parts are documented."
+        },
+        {
+          "kind": "estimated",
+          "value": 80,
+          "basis": "Touch-friendly 2D and 3D editing screens, a catalog and an import workflow have focused verification."
+        },
+        {
+          "kind": "estimated",
+          "value": 77.5,
+          "basis": "Average of the two original assessments. Core: The offline project workspace, geometry engine and save/reopen workflow are implemented. Features: Templates, finishes and design import/export exist; broader fabrication and device workflows remain open."
+        },
+        {
+          "kind": "estimated",
+          "value": 65,
+          "basis": "Local project isolation and save/reopen tests are documented; complete device and release validation is pending."
+        },
+        {
+          "kind": "estimated",
+          "value": 65,
+          "basis": "Multiple targeted Studio suites passed; real Android document picking and reopening remain unverified."
+        },
+        {
+          "kind": "estimated",
+          "value": 40,
+          "basis": "Web and Android web-asset builds passed for reviewed parts; a final signed app build was not established."
+        },
+        {
+          "kind": "unassessed",
+          "value": null,
+          "basis": "No software-specific live web release was verified."
+        },
+        {
+          "kind": "unassessed",
+          "value": null,
+          "basis": "No Google Play listing for this software was verified."
+        },
+        {
+          "kind": "unassessed",
+          "value": null,
+          "basis": "No PhonePe Indus Appstore listing for this software was verified."
+        },
+        {
+          "kind": "unassessed",
+          "value": null,
+          "basis": "No manually verified, deduplicated unique-user count is available."
+        }
+      ],
+      "overall": {
+        "assessedPoints": 40.75,
+        "availablePoints": 100,
+        "assessedStages": 6,
+        "completion": null
+      },
+      "evidence": [
+        "WORKKIT Tools handover records scoped Design Studio implementation, touch tests and asset builds."
+      ],
+      "completedWork": [
+        "Offline editor, geometry, model catalog, surface editing and scoped import/export."
+      ],
+      "remainingWork": [
+        "Verify physical Android file workflows and complete unsupported design scope."
+      ],
+      "nextActions": [
+        "Pin the intended Design Studio release and confirm a working published build.",
+        "Verify an aggregate count of distinct users across all distribution channels."
+      ],
+      "blockers": [
+        "No standalone Design Studio release or store listing was verified."
+      ],
+      "notes": [
+        "Stage estimates are approximate. Unknown stages are excluded from measured progress and keep the overall assessment incomplete.",
+        "Revised framework applied on 2026-12-20T12:58:53+05:30. Existing assessment evidence was carried forward from 2026-12-20T12:28:23+05:30; changes in recorded points are caused by the stage weighting, not by new work."
+      ],
+      "stageVersion": "public-users-v2",
+      "uniqueUsers": null
+    },
+    {
+      "softwareId": "communication",
+      "assessedAt": "2026-12-20T12:58:53+05:30",
+      "stages": [
+        {
+          "kind": "unassessed",
+          "value": null,
+          "basis": "No scoped plan for the complete customer–professional communication module was verified."
+        },
+        {
+          "kind": "unassessed",
+          "value": null,
+          "basis": "No complete communication UI acceptance record was found."
+        },
+        {
+          "kind": "estimated",
+          "value": 60,
+          "basis": "Average of the two original assessments. Core: The WORKKIT Main evidence includes professional contact and calling workflows. Features: Calling and WhatsApp pathways have evidence; a complete communication feature set was not established."
+        },
+        {
+          "kind": "estimated",
+          "value": 55,
+          "basis": "Scoped authorization work and checks are documented; wider communication acceptance is still open."
+        },
+        {
+          "kind": "estimated",
+          "value": 55,
+          "basis": "Scoped calling and marketing browser cases passed; that evidence does not establish full communication coverage."
+        },
+        {
+          "kind": "unassessed",
+          "value": null,
+          "basis": "No separately verified final build for this scope was found."
+        },
+        {
+          "kind": "estimated",
+          "value": 60,
+          "basis": "A prior WORKKIT Main web release includes professional contact recovery; complete communication coverage is not verified."
+        },
+        {
+          "kind": "unassessed",
+          "value": null,
+          "basis": "No Google Play listing for this software was verified."
+        },
+        {
+          "kind": "unassessed",
+          "value": null,
+          "basis": "No PhonePe Indus Appstore listing for this software was verified."
+        },
+        {
+          "kind": "unassessed",
+          "value": null,
+          "basis": "No manually verified, deduplicated unique-user count is available."
+        }
+      ],
+      "overall": {
+        "assessedPoints": 23,
+        "availablePoints": 100,
+        "assessedStages": 4,
+        "completion": null
+      },
+      "evidence": [
+        "WORKKIT Main records show scoped professional contact, calling tests and prior live contact recovery."
+      ],
+      "completedWork": [
+        "Verified scoped contact and calling behavior in the recorded environments."
+      ],
+      "remainingWork": [
+        "Clarify the end-to-end communication scope and verify it on the target release."
+      ],
+      "nextActions": [
+        "Record the intended customer and professional communication acceptance checks.",
+        "Verify an aggregate count of distinct users across all distribution channels."
+      ],
+      "blockers": [
+        "Evidence is shared with WORKKIT Main and is incomplete for this module."
+      ],
+      "notes": [
+        "Stage estimates are approximate. Unknown stages are excluded from measured progress and keep the overall assessment incomplete.",
+        "Revised framework applied on 2026-12-20T12:58:53+05:30. Existing assessment evidence was carried forward from 2026-12-20T12:28:23+05:30; changes in recorded points are caused by the stage weighting, not by new work."
+      ],
+      "stageVersion": "public-users-v2",
+      "uniqueUsers": null
+    },
+    {
+      "softwareId": "labour",
+      "assessedAt": "2026-12-20T12:58:53+05:30",
+      "stages": [
+        {
+          "kind": "estimated",
+          "value": 80,
+          "basis": "Attendance and payroll scope and separate offline and connected phases are documented."
+        },
+        {
+          "kind": "estimated",
+          "value": 70,
+          "basis": "Worker, site and attendance screens exist; handset and export behavior needs further acceptance."
+        },
+        {
+          "kind": "estimated",
+          "value": 77.5,
+          "basis": "Average of the two original assessments. Core: Offline attendance, sites and worker data are implemented and retained in verified tests. Features: Payroll, reports and backups have scoped evidence; real connected workflows remain open."
+        },
+        {
+          "kind": "estimated",
+          "value": 70,
+          "basis": "Local storage and emulator authorization checks passed; production connection and recovery remain pending."
+        },
+        {
+          "kind": "estimated",
+          "value": 65,
+          "basis": "Node and emulator suites passed for recorded parts; full physical APK instrumentation remains pending."
+        },
+        {
+          "kind": "estimated",
+          "value": 45,
+          "basis": "An unsigned integrated APK was prepared and tested in limited scope; final signing and release acceptance are pending."
+        },
+        {
+          "kind": "unassessed",
+          "value": null,
+          "basis": "No software-specific live web release was verified."
+        },
+        {
+          "kind": "unassessed",
+          "value": null,
+          "basis": "No Google Play listing for this software was verified."
+        },
+        {
+          "kind": "unassessed",
+          "value": null,
+          "basis": "No PhonePe Indus Appstore listing for this software was verified."
+        },
+        {
+          "kind": "unassessed",
+          "value": null,
+          "basis": "No manually verified, deduplicated unique-user count is available."
+        }
+      ],
+      "overall": {
+        "assessedPoints": 40.75,
+        "availablePoints": 100,
+        "assessedStages": 6,
+        "completion": null
+      },
+      "evidence": [
+        "WORKKIT Tools handover records attendance, payroll, offline storage, emulator tests and Android review evidence."
+      ],
+      "completedWork": [
+        "Worker and site workflows, offline attendance, and scoped payroll and report implementation."
+      ],
+      "remainingWork": [
+        "Verify handset, signing, reports and production-connected workflows."
+      ],
+      "nextActions": [
+        "Confirm the release criteria and capture physical device acceptance.",
+        "Verify an aggregate count of distinct users across all distribution channels."
+      ],
+      "blockers": [
+        "A production-connected rollout and store listings are unverified."
+      ],
+      "notes": [
+        "Stage estimates are approximate. Unknown stages are excluded from measured progress and keep the overall assessment incomplete.",
+        "Revised framework applied on 2026-12-20T12:58:53+05:30. Existing assessment evidence was carried forward from 2026-12-20T12:28:23+05:30; changes in recorded points are caused by the stage weighting, not by new work."
+      ],
+      "stageVersion": "public-users-v2",
+      "uniqueUsers": null
+    },
+    {
+      "softwareId": "cutting",
+      "assessedAt": "2026-12-20T12:58:53+05:30",
+      "stages": [
+        {
+          "kind": "estimated",
+          "value": 70,
+          "basis": "Calculator and Design Studio cutting workflows have an implemented scope; broader fabrication cases remain open."
+        },
+        {
+          "kind": "estimated",
+          "value": 75,
+          "basis": "Numbered cutting views, schedules and PDF layout have implementation evidence."
+        },
+        {
+          "kind": "estimated",
+          "value": 77.5,
+          "basis": "Average of the two original assessments. Core: Construction geometry and cutting-list generation are implemented for supported templates. Features: Scoped cabinet pilots, schedules and PDF output are documented; some fabrication models are unsupported."
+        },
+        {
+          "kind": "unassessed",
+          "value": null,
+          "basis": "No standalone cutting-list data and security acceptance was verified."
+        },
+        {
+          "kind": "estimated",
+          "value": 65,
+          "basis": "Targeted fixture and parity tests passed; evidence covers supported inputs."
+        },
+        {
+          "kind": "estimated",
+          "value": 45,
+          "basis": "Reviewed builds include cutting-list features; no final dedicated release build was verified."
+        },
+        {
+          "kind": "unassessed",
+          "value": null,
+          "basis": "No software-specific live web release was verified."
+        },
+        {
+          "kind": "unassessed",
+          "value": null,
+          "basis": "No Google Play listing for this software was verified."
+        },
+        {
+          "kind": "unassessed",
+          "value": null,
+          "basis": "No PhonePe Indus Appstore listing for this software was verified."
+        },
+        {
+          "kind": "unassessed",
+          "value": null,
+          "basis": "No manually verified, deduplicated unique-user count is available."
+        }
+      ],
+      "overall": {
+        "assessedPoints": 33.25,
+        "availablePoints": 100,
+        "assessedStages": 5,
+        "completion": null
+      },
+      "evidence": [
+        "WORKKIT Tools handover records numbered cutting lists, PDF and supported construction parity."
+      ],
+      "completedWork": [
+        "Supported construction calculations, numbered cutting lists and scoped PDF export."
+      ],
+      "remainingWork": [
+        "Expand unsupported fabrication cases and verify more physical construction examples."
+      ],
+      "nextActions": [
+        "Agree the initial material and fabrication cases for release.",
+        "Verify an aggregate count of distinct users across all distribution channels."
+      ],
+      "blockers": [
+        "Dedicated release, data and store evidence is incomplete."
+      ],
+      "notes": [
+        "Stage estimates are approximate. Unknown stages are excluded from measured progress and keep the overall assessment incomplete.",
+        "Revised framework applied on 2026-12-20T12:58:53+05:30. Existing assessment evidence was carried forward from 2026-12-20T12:28:23+05:30; changes in recorded points are caused by the stage weighting, not by new work."
+      ],
+      "stageVersion": "public-users-v2",
+      "uniqueUsers": null
+    },
+    {
+      "softwareId": "purchase",
+      "assessedAt": "2026-12-20T12:58:53+05:30",
+      "stages": [
+        {
+          "kind": "estimated",
+          "value": 35,
+          "basis": "Planning records describe purchasing estimates and explicitly call out material-mapping work."
+        },
+        {
+          "kind": "unassessed",
+          "value": null,
+          "basis": "No dedicated purchasing UI acceptance was found."
+        },
+        {
+          "kind": "unassessed",
+          "value": null,
+          "basis": "Both original stages must be assessed to calculate an average. Core: Evidence for adjacent calculator tools does not establish purchasing core completion. Features: A complete purchasing feature implementation was not independently established."
+        },
+        {
+          "kind": "unassessed",
+          "value": null,
+          "basis": "No module-specific data or security evidence was found."
+        },
+        {
+          "kind": "unassessed",
+          "value": null,
+          "basis": "No dedicated purchasing acceptance tests were verified."
+        },
+        {
+          "kind": "unassessed",
+          "value": null,
+          "basis": "No dedicated final build was verified."
+        },
+        {
+          "kind": "unassessed",
+          "value": null,
+          "basis": "No software-specific live web release was verified."
+        },
+        {
+          "kind": "unassessed",
+          "value": null,
+          "basis": "No Google Play listing for this software was verified."
+        },
+        {
+          "kind": "unassessed",
+          "value": null,
+          "basis": "No PhonePe Indus Appstore listing for this software was verified."
+        },
+        {
+          "kind": "unassessed",
+          "value": null,
+          "basis": "No manually verified, deduplicated unique-user count is available."
+        }
+      ],
+      "overall": {
+        "assessedPoints": 3.5,
+        "availablePoints": 100,
+        "assessedStages": 1,
+        "completion": null
+      },
+      "evidence": [
+        "Tools planning evidence mentions purchasing and the need for verified materials and Calculator rules."
+      ],
+      "completedWork": [
+        "Initial purchasing scope and material-mapping requirements identified."
+      ],
+      "remainingWork": [
+        "Define the independent purchase list workflow and verify it against mapped materials."
+      ],
+      "nextActions": [
+        "Locate or establish a scoped purchasing implementation and acceptance record.",
+        "Verify an aggregate count of distinct users across all distribution channels."
+      ],
+      "blockers": [
+        "Implementation and release evidence is insufficient for numeric stage estimates beyond planning."
+      ],
+      "notes": [
+        "Stage estimates are approximate. Unknown stages are excluded from measured progress and keep the overall assessment incomplete.",
+        "Revised framework applied on 2026-12-20T12:58:53+05:30. Existing assessment evidence was carried forward from 2026-12-20T12:28:23+05:30; changes in recorded points are caused by the stage weighting, not by new work."
+      ],
+      "stageVersion": "public-users-v2",
+      "uniqueUsers": null
     }
   ]
 }

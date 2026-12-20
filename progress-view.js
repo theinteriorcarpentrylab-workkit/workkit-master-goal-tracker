@@ -1,6 +1,6 @@
 import {
-  stageNames, softwareIds, indiaDay, shiftDay, historyFor, snapshotDay, exactDay,
-  latestOnOrBefore, earlierForPreset, summarize, compareOverall, round,
+  stageNamesFor, softwareIds, alignProgress, usesUserStages, userTarget, indiaDay, shiftDay, historyFor, snapshotDay, exactDay,
+  latestOnOrBefore, earlierForPreset, compareOverall, round,
 } from './progress-model.js';
 
 const time = new Intl.DateTimeFormat('en-IN', {
@@ -62,7 +62,14 @@ function overallText(record) {
 
 function stageText(stage) {
   if (stage.kind === 'not-applicable') return 'Not applicable';
-  return stage.value === null ? 'Unassessed' : `${stage.kind === 'estimated' ? '≈' : ''}${round(stage.value / 10)}/10 pts`;
+  return stage.value === null ? 'Unassessed' : `${stage.kind === 'estimated' ? '≈' : ''}${round(stage.value / 10, 3)}/10 pts`;
+}
+
+function userSummary(record) {
+  if (!usesUserStages(record) || record.uniqueUsers === null) {
+    return `Unique users: Unassessed · Target: ${userTarget} · Remaining users: Unassessed`;
+  }
+  return `Unique users: ${record.uniqueUsers} · Target: ${userTarget} · Remaining users: ${Math.max(0, userTarget - record.uniqueUsers)}`;
 }
 
 function scopeText(record) {
@@ -100,13 +107,15 @@ function singleResult(target, record) {
   target.append(overview, legend(false));
 
   const stages = el('div', undefined, 'progress-stages');
+  const names = stageNamesFor(record);
   record.stages.forEach((stage, i) => {
     const row = el('section', undefined, 'stage-row');
-    row.append(stageHeading(i, stageText(stage)));
+    row.append(stageHeading(names[i], stageText(stage)));
     if (stage.kind !== 'not-applicable') {
       row.append(bar(stageText(stage), stage.value === null ? { unknown: 10 } :
-        { gain: round(stage.value / 10), remaining: round(10 - stage.value / 10) }, 10));
+        { gain: round(stage.value / 10, 3), remaining: round(10 - stage.value / 10, 3) }, 10));
     }
+    if (usesUserStages(record) && i === 9) row.append(el('p', userSummary(record)));
     row.append(el('p', stage.basis));
     if (stage.approval) row.append(el('p', `Approved exclusion: ${stage.approval}`));
     stages.append(row);
@@ -115,16 +124,18 @@ function singleResult(target, record) {
   recordDetails(target, record);
 }
 
-function stageHeading(i, summary) {
+function stageHeading(name, summary) {
   const head = el('div', undefined, 'stage-heading');
-  head.append(el('h4', stageNames[i]), el('strong', summary));
+  head.append(el('h4', name), el('strong', summary));
   return head;
 }
 
 function comparisonResult(target, first, last, resolution, duplicate) {
-  const compare = compareOverall(first.stages, last.stages);
-  const { totals, paired, eligible, comparable, actualRemaining, sameScope, denominator, net } = compare;
+  const { frameworkChanged, names, before, after } = alignProgress(first, last);
+  const compare = compareOverall(before, after);
+  const { totals, paired, eligible, comparable, sameScope, denominator, net } = compare;
   const scale = denominator ? 100 / denominator : 0;
+  const actualRemaining = last.overall.completion === null ? null : round(100 - last.overall.completion);
   const tag = approximate(first) || approximate(last) ? '≈' : '';
   const delta = (value) => tag + signed(value);
   const overview = el('section', undefined, 'overall-progress');
@@ -135,12 +146,13 @@ function comparisonResult(target, first, last, resolution, duplicate) {
     el('p', `Final scope: ${scopeText(last)}.`));
   if (resolution) overview.append(el('p', resolution, 'assessment-notice'));
   if (duplicate) overview.append(el('p', 'Both boundaries resolved to one assessment. A change cannot be established.', 'assessment-notice'));
-  if (!sameScope) overview.append(el('p', 'Stage applicability changed. The two overall values use different scopes, so an overall change is unavailable.', 'assessment-notice'));
-  if (sameScope && denominator) {
+  if (frameworkChanged) overview.append(el('p', 'The stage weights changed. This view compares shared stages and the average of the original core and feature scores. An overall net change across the two frameworks is unavailable.', 'assessment-notice'));
+  if (!sameScope && !frameworkChanged) overview.append(el('p', 'Stage applicability changed. The two overall values use different scopes, so an overall change is unavailable.', 'assessment-notice'));
+  if (sameScope && !frameworkChanged && denominator) {
     overview.append(bar('Overall comparison: retained, gained, lost, remaining beyond both, and unassessed',
       { ...totals, unknown: (eligible - paired) * 10 }, denominator));
   }
-  if (comparable && !duplicate) {
+  if (comparable && !frameworkChanged && !duplicate) {
     overview.append(el('p', `Net change: ${delta(net)} pp · Stage gains: ${delta(round(totals.gain * scale))} pp · Stage losses: ${delta(-round(totals.loss * scale))} pp`));
   } else if (paired && !duplicate) {
     overview.append(el('p', `Comparable stages (${paired}): ${delta(totals.gain)} pts gained, ${delta(-totals.loss)} pts lost. Overall net change unassessed.`));
@@ -152,18 +164,22 @@ function comparisonResult(target, first, last, resolution, duplicate) {
   target.append(overview, legend(true));
 
   const stages = el('div', undefined, 'progress-stages');
-  last.stages.forEach((current, i) => {
-    const previous = first.stages[i];
+  after.forEach((current, i) => {
+    const previous = before[i];
     const parts = compare.rows[i];
     const estimate = previous.kind === 'estimated' || current.kind === 'estimated' ? '≈' : '';
     const row = el('section', undefined, 'stage-row');
-    row.append(stageHeading(i, parts && !duplicate ? `${estimate}${signed(parts.difference)} pp` : '—'));
+    row.append(stageHeading(names[i], parts && !duplicate ? `${estimate}${signed(parts.difference)} pp` : '—'));
     row.append(el('p', `${stageText(previous)} → ${stageText(current)}`));
     if (previous.kind !== 'not-applicable' || current.kind !== 'not-applicable') {
       row.append(bar(parts
         ? `${parts.retained} retained, ${parts.gain} gained, ${parts.loss} lost, ${parts.remaining} remaining of 10 points`
         : 'Stage change unassessed',
         parts ? { retained: parts.retained, gain: parts.gain, loss: parts.loss, remaining: parts.remaining } : { unknown: 10 }, 10));
+    }
+    if (i === 9 && usesUserStages(last)) {
+      if (usesUserStages(first)) row.append(el('p', `Previous · ${userSummary(first)}`));
+      row.append(el('p', `Final · ${userSummary(last)}`));
     }
     row.append(el('p', `Previous basis: ${previous.basis}`), el('p', `Final basis: ${current.basis}`));
     if (previous.approval || current.approval) {
@@ -186,6 +202,8 @@ export function mountProgress(panel, data, goals, onSelect) {
   const compare = $('[data-compare-dates]');
   const from = $('[data-from-date]');
   const to = $('[data-to-date]');
+  const fromTime = $('[data-from-time]');
+  const toTime = $('[data-to-time]');
   const target = $('[data-progress-result]');
   let history = [];
   let preset = false;
@@ -194,6 +212,15 @@ export function mountProgress(panel, data, goals, onSelect) {
     const item = el('option', title);
     item.value = value;
     return item;
+  }
+
+  function selectBoundary(control, date) {
+    const records = preset ? [] : history.filter((snapshot) => snapshotDay(snapshot) === date);
+    const selection = records.find((record) => record.assessedAt === control.value) ?? records[0];
+    control.replaceChildren(...records.map((record) => option(record.assessedAt, timestamp(record))));
+    control.parentElement.hidden = records.length < 2;
+    if (selection) control.value = selection.assessedAt;
+    return selection;
   }
 
   function render() {
@@ -217,13 +244,20 @@ export function mountProgress(panel, data, goals, onSelect) {
       return;
     }
 
+    const customFirst = selectBoundary(fromTime, from.value);
+    const customLast = selectBoundary(toTime, to.value);
+
     if (!from.value || !to.value || from.value > to.value) {
       target.append(el('p', 'Choose a From Date on or before the To Date.', 'assessment-notice'));
       return;
     }
-    const first = preset ? earlierForPreset(history, from.value, to.value) : exactDay(history, from.value);
-    const last = preset ? latestOnOrBefore(history, to.value) : exactDay(history, to.value);
-    if (!first || !last || first.assessedAt > last.assessedAt) {
+    const first = preset ? earlierForPreset(history, from.value, to.value) : customFirst;
+    const last = preset ? latestOnOrBefore(history, to.value) : customLast;
+    if (first && last && first.assessedAt > last.assessedAt) {
+      target.append(el('p', 'Choose a From assessment at or before the To assessment.', 'assessment-notice'));
+      return;
+    }
+    if (!first || !last) {
       target.append(el('p', 'No Assessment Recorded for one or both comparison boundaries.', 'assessment-notice'));
       return;
     }
@@ -238,6 +272,7 @@ export function mountProgress(panel, data, goals, onSelect) {
   dates.addEventListener('change', () => { if (dates.value) day.value = dates.value; render(); });
   day.addEventListener('change', render);
   moments.addEventListener('change', render);
+  for (const control of [fromTime, toTime]) control.addEventListener('change', render);
   for (const input of [from, to]) input.addEventListener('change', () => { preset = false; render(); });
 
   panel.addEventListener('click', (event) => {
@@ -264,6 +299,8 @@ export function mountProgress(panel, data, goals, onSelect) {
       const days = [...new Set(history.map(snapshotDay))];
       dates.replaceChildren(option('', 'Choose a recorded date'), ...days.map((date) => option(date, date)));
       day.value = days[0] ?? indiaDay();
+      fromTime.replaceChildren();
+      toTime.replaceChildren();
       from.value = days.at(-1) ?? day.value;
       to.value = day.value;
       mode.value = 'single';

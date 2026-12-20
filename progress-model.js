@@ -4,11 +4,51 @@ export const stageNames = [
   'Google Play Store Live', 'PhonePe Indus Appstore Live',
 ];
 
-export const softwareIds = [
-  'billing', 'design', 'communication', 'labour', 'cutting', 'purchase', 'website-studio', 'billing-studio',
+export const publicSoftwareIds = [
+  'billing', 'design', 'communication', 'labour', 'cutting', 'purchase',
 ];
 
-export const round = (value) => Math.round((value + Number.EPSILON) * 100) / 100;
+export const softwareIds = [...publicSoftwareIds, 'website-studio', 'billing-studio'];
+export const publicStageNames = [
+  ...stageNames.slice(0, 2), 'Core Development & Feature Integration',
+  ...stageNames.slice(4), 'First 100 Users',
+];
+export const userTarget = 100;
+export const usersVersion = 'public-users-v2';
+export const usesUserStages = (record) => record.stageVersion === usersVersion;
+export const stageNamesFor = (record) => usesUserStages(record) ? publicStageNames : stageNames;
+export const round = (value, digits = 2) => {
+  const scale = 10 ** digits;
+  return Math.round((value + Number.EPSILON) * scale) / scale;
+};
+
+export function stageValueForUsers(uniqueUsers) {
+  return uniqueUsers === null ? null : Math.min(uniqueUsers, userTarget);
+}
+
+export function mapLegacyPublicStages(stages) {
+  const [planning, design, core, features, ...rest] = stages;
+  const bothAssessed = Number.isFinite(core.value) && Number.isFinite(features.value);
+  const merged = {
+    kind: bothAssessed ? (core.kind === 'estimated' || features.kind === 'estimated' ? 'estimated' : 'assessed') : 'unassessed',
+    value: bothAssessed ? round((core.value + features.value) / 2) : null,
+    basis: `${bothAssessed ? 'Average of the two original assessments.' : 'Both original stages must be assessed to calculate an average.'} Core: ${core.basis} Features: ${features.basis}`,
+  };
+  return [planning, design, merged, ...rest, {
+    kind: 'unassessed',
+    value: null,
+    basis: 'The previous framework did not record a verified unique-user count.',
+  }];
+}
+
+export function alignProgress(first, last) {
+  const frameworkChanged = usesUserStages(first) !== usesUserStages(last);
+  const names = frameworkChanged ? publicStageNames : stageNamesFor(last);
+  const align = (record) => frameworkChanged && !usesUserStages(record)
+    ? mapLegacyPublicStages(record.stages) : record.stages;
+  return { frameworkChanged, names, before: align(first), after: align(last) };
+}
+
 const dayFormat = new Intl.DateTimeFormat('en-CA', {
   timeZone: 'Asia/Kolkata', year: 'numeric', month: '2-digit', day: '2-digit',
 });
@@ -63,11 +103,11 @@ export function compareStage(previous, current) {
   const before = previous.value / 10;
   const after = current.value / 10;
   return {
-    retained: round(Math.min(before, after)),
-    gain: round(Math.max(0, after - before)),
-    loss: round(Math.max(0, before - after)),
-    remaining: round(10 - Math.max(before, after)),
-    difference: round(after - before),
+    retained: round(Math.min(before, after), 3),
+    gain: round(Math.max(0, after - before), 3),
+    loss: round(Math.max(0, before - after), 3),
+    remaining: round(10 - Math.max(before, after), 3),
+    difference: round(after - before, 3),
   };
 }
 
@@ -77,7 +117,7 @@ export function compareOverall(previous, current) {
   const rows = previous.map((stage, i) => compareStage(stage, current[i]));
   const paired = rows.filter(Boolean);
   const totals = ['retained', 'gain', 'loss', 'remaining'].reduce((result, key) => ({
-    ...result, [key]: round(paired.reduce((sum, row) => sum + row[key], 0)),
+    ...result, [key]: round(paired.reduce((sum, row) => sum + row[key], 0), 3),
   }), {});
   const oldOverall = summarize(previous);
   const newOverall = summarize(current);
