@@ -1,0 +1,224 @@
+{
+  "organization": "Hopes N Heights Consultancy Services",
+  "firstTargetMarket": "Dhanbad",
+  "updatedOn": "2026-12-20",
+  "goals": [
+    {
+      "id": "factory",
+      "parentId": null,
+      "title": "Furniture Factory Setup",
+      "description": "Build toward a furniture manufacturing business through professional relationships, customer demand and staged planning.",
+      "status": "unassessed",
+      "progress": null,
+      "order": 1,
+      "updatedOn": "2026-12-20",
+      "objectives": [
+        "Develop a path to furniture manufacturing.",
+        "Build long-term professional engagement."
+      ],
+      "strategy": [
+        "Start in Dhanbad and build relationships before expanding.",
+        "Explore future opportunities in consultancy, project management, commission and furniture manufacturing."
+      ],
+      "nextActions": [
+        "Identify relevant professionals in Dhanbad.",
+        "Draft the eligibility and outreach plan for the First 100 Professionals Program.",
+        "Define the information needed to assess the factory setup."
+      ]
+    },
+    {
+      "id": "financial",
+      "parentId": "factory",
+      "title": "Financial",
+      "description": "Assess what the furniture factory setup will require financially.",
+      "status": "unassessed",
+      "progress": null,
+      "order": 1,
+      "updatedOn": "2026-12-20",
+      "objectives": [
+        "Define funding needs and evaluate possible revenue sources."
+      ],
+      "nextActions": [
+        "List the cost categories and information needed for a feasibility review."
+      ]
+    },
+    {
+      "id": "marketing",
+      "parentId": "factory",
+      "title": "Marketing",
+      "description": "Develop separate routes to professional partners and customers.",
+      "status": "unassessed",
+      "progress": null,
+      "order": 2,
+      "updatedOn": "2026-12-20",
+      "objectives": [
+        "Establish relationships with relevant professionals in Dhanbad."
+      ],
+      "nextActions": [
+        "Define a first outreach approach for the professional and customer networks."
+      ]
+    },
+    {
+      "id": "b2b",
+      "parentId": "marketing",
+      "title": "B2B — Professional Network",
+      "description": "Build a network of relevant professionals in Dhanbad through the First 100 Professionals Program.",
+      "status": "unassessed",
+      "progress": null,
+      "order": 1,
+      "updatedOn": "2026-12-20",
+      "target": "First 100 Professionals Program",
+      "objectives": [
+        "Establish relationships with relevant professionals in Dhanbad.",
+        "Build long-term professional engagement."
+      ],
+      "strategy": [
+        "Offer a free professional website for one year.",
+        "Offer free premium feature access for one year while eligible.",
+        "Explore future business through consultancy, project management, commission and furniture manufacturing."
+      ],
+      "nextActions": [
+        "Identify the professional groups to approach in Dhanbad.",
+        "Define program eligibility and prepare an outreach message."
+      ]
+    },
+    {
+      "id": "b2c",
+      "parentId": "marketing",
+      "title": "B2C — Customer Network",
+      "description": "Build a customer network in Dhanbad and understand demand for future furniture and related services.",
+      "status": "unassessed",
+      "progress": null,
+      "order": 2,
+      "updatedOn": "2026-12-20",
+      "objectives": [
+        "Understand what customers need and where the business can help."
+      ],
+      "nextActions": [
+        "Outline how customer enquiries and opportunities will be discussed."
+      ]
+    },
+    {
+      "id": "workkit",
+      "parentId": null,
+      "title": "WORKKIT MAIN",
+      "description": "The separate WORKKIT ecosystem, with public tools and company-only modules.",
+      "status": "unassessed",
+      "progress": null,
+      "order": 2,
+      "updatedOn": "2026-12-20"
+    },
+    {
+      "id": "public",
+      "parentId": "workkit",
+      "title": "Public Module",
+      "description": "Tools intended for public use.",
+      "status": "unassessed",
+      "progress": null,
+      "order": 1,
+      "updatedOn": "2026-12-20"
+    },
+    {
+      "id": "billing",
+      "parentId": "public",
+      "title": "Billing",
+      "description": "Billing tools for the public module.",
+      "status": "unassessed",
+      "progress": null,
+      "order": 1,
+      "updatedOn": "2026-12-20"
+    },
+    {
+      "id": "design",
+      "parentId": "public",
+      "title": "Design",
+      "description": "Design tools for the public module.",
+      "status": "unassessed",
+      "progress": null,
+      "order": 2,
+      "updatedOn": "2026-12-20"
+    },
+    {
+      "id": "communication",
+      "parentId": "public",
+      "title": "Customer–Professional Communication",
+      "description": "Communication between customers and professionals.",
+      "status": "unassessed",
+      "progress": null,
+      "order": 3,
+      "updatedOn": "2026-12-20"
+    },
+    {
+      "id": "labour",
+      "parentId": "public",
+      "title": "Labour Management",
+      "description": "Labour coordination and management.",
+      "status": "unassessed",
+      "progress": null,
+      "order": 4,
+      "updatedOn": "2026-12-20"
+    },
+    {
+      "id": "cutting",
+      "parentId": "public",
+      "title": "Cutting List",
+      "description": "Cutting list preparation.",
+      "status": "unassessed",
+      "progress": null,
+      "order": 5,
+      "updatedOn": "2026-12-20"
+    },
+    {
+      "id": "purchase",
+      "parentId": "public",
+      "title": "Purchase Material List",
+      "description": "Material purchasing lists.",
+      "status": "unassessed",
+      "progress": null,
+      "order": 6,
+      "updatedOn": "2026-12-20"
+    },
+    {
+      "id": "company",
+      "parentId": "workkit",
+      "title": "Company Module — Internal Use Only",
+      "description": "Company tools intended for internal use.",
+      "status": "unassessed",
+      "progress": null,
+      "order": 2,
+      "updatedOn": "2026-12-20"
+    },
+    {
+      "id": "website-studio",
+      "parentId": "company",
+      "title": "Website Studio",
+      "description": "Company website creation and management.",
+      "status": "unassessed",
+      "progress": null,
+      "order": 1,
+      "updatedOn": "2026-12-20"
+    },
+    {
+      "id": "billing-studio",
+      "parentId": "company",
+      "title": "Billing Studio",
+      "description": "Company billing operations.",
+      "status": "unassessed",
+      "progress": null,
+      "order": 2,
+      "updatedOn": "2026-12-20"
+    }
+  ],
+  "connections": [
+    {
+      "from": "workkit",
+      "to": "b2b",
+      "label": "Data & Business Leads"
+    },
+    {
+      "from": "workkit",
+      "to": "b2c",
+      "label": "Data & Business Leads"
+    }
+  ]
+}

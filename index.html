@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Master Goal Tracker</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./tracker.js"></script>
+</head>
+<body>
+  <div class="frame">
+    <header class="page-header">
+      <p class="organization" id="organization"></p>
+      <div class="heading-row">
+        <h1>Master Goal Tracker</h1>
+        <p class="updated" id="updated"></p>
+      </div>
+      <p class="market" id="market"></p>
+      <a class="jump-link" href="#next-actions" hidden>View next actions</a>
+    </header>
+    <main class="workspace">
+      <section class="panel map-panel" aria-labelledby="map-heading" id="goal-map">
+        <div class="section-header">
+          <h2 id="map-heading">Goal map</h2>
+          <p>Select a goal to see its plan and progress.</p>
+        </div>
+        <p id="message" role="status">Loading the goal map…</p>
+        <div id="graph" class="graph"></div>
+        <section class="relationships" id="relationships" aria-labelledby="relationships-heading" hidden>
+          <h3 id="relationships-heading">Business connections</h3>
+          <p>Conceptual relationships</p>
+          <div id="connections"></div>
+        </section>
+      </section>
+      <section class="panel detail-panel" aria-labelledby="detail-heading" id="goal-details" hidden>
+        <a class="back-link" href="#goal-map">Back to goal map</a>
+        <div id="details"></div>
+      </section>
+    </main>
+  </div>
+  <noscript>Enable JavaScript to view the goal map.</noscript>
+</body>
+</html>
