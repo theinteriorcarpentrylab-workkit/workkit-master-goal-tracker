@@ -9,43 +9,21 @@
   <script type="module" src="./tracker.js"></script>
 </head>
 <body>
-  <div class="frame">
-    <header class="page-header">
-      <p class="organization" id="organization"></p>
-      <div class="heading-row">
-        <h1>Master Goal Tracker</h1>
-        <p class="updated" id="updated"></p>
-      </div>
-      <p class="market" id="market"></p>
-      <a class="jump-link" href="#next-actions" hidden>View next actions</a>
-    </header>
-    <main class="workspace">
-      <section class="panel map-panel" aria-labelledby="map-heading" id="goal-map">
-        <div class="section-header">
-          <h2 id="map-heading">Goal flowchart</h2>
-          <div class="map-tools" aria-label="Flowchart zoom">
-            <button type="button" data-view="out" aria-label="Zoom out">−</button>
-            <output aria-label="Zoom level">100%</output>
-            <button type="button" data-view="in" aria-label="Zoom in">+</button>
-            <button type="button" data-view="fit">Fit All</button>
-          </div>
-        </div>
-        <p id="map-help" class="map-help">Drag to pan in any direction. Pinch or use the zoom buttons.</p>
+  <button type="button" id="sticky-map" class="sticky-map" hidden>MASTER GOAL MAP</button>
+  <main class="frame workspace">
+      <section class="panel map-panel" aria-labelledby="organization" id="goal-map">
+        <h1 class="organization" id="organization" tabindex="-1">Hopes N Heights Consultancy Services</h1>
         <p id="message" role="status">Loading the goal map…</p>
-        <div id="diagram-viewport" class="diagram-viewport" tabindex="0" role="region" aria-label="Interactive goal flowchart" aria-describedby="map-help">
-          <div id="graph" class="diagram-scene"></div>
+        <div id="graph" class="diagram-scene"></div>
+        <div class="map-context">
+          <p class="market" id="market"></p>
+          <p class="updated" id="updated"></p>
+          <a class="jump-link" href="#next-actions" hidden>View next actions</a>
         </div>
-      </section>
-      <section class="panel detail-panel" aria-labelledby="detail-heading" id="goal-details" hidden>
-        <a class="back-link" href="#goal-map">Back to goal map</a>
-        <div id="details"></div>
       </section>
       <section class="panel progress-panel" id="software-progress" aria-labelledby="progress-heading" hidden>
         <div class="progress-panel-head">
-          <div>
-            <a class="progress-back" href="#goal-map">Back to flowchart</a>
-            <h2 id="progress-heading" data-progress-heading tabindex="-1">Software progress</h2>
-          </div>
+          <h2 id="progress-heading" data-progress-heading tabindex="-1">Software progress</h2>
           <label>Software <select data-progress-software></select></label>
         </div>
         <div class="progress-controls">
@@ -78,8 +56,10 @@
         </div>
         <div data-progress-result></div>
       </section>
-    </main>
-  </div>
+      <section class="panel detail-panel" aria-labelledby="detail-heading" id="goal-details" hidden>
+        <div id="details"></div>
+      </section>
+  </main>
   <noscript>Enable JavaScript to view the goal map.</noscript>
 </body>
 </html>

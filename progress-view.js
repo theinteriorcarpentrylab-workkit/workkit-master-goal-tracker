@@ -106,28 +106,58 @@ function singleResult(target, record) {
   ));
   target.append(overview, legend(false));
 
-  const stages = el('div', undefined, 'progress-stages');
+  const stages = stageList();
   const names = stageNamesFor(record);
   record.stages.forEach((stage, i) => {
-    const row = el('section', undefined, 'stage-row');
-    row.append(stageHeading(names[i], stageText(stage)));
-    if (stage.kind !== 'not-applicable') {
-      row.append(bar(stageText(stage), stage.value === null ? { unknown: 10 } :
-        { gain: round(stage.value / 10, 3), remaining: round(10 - stage.value / 10, 3) }, 10));
-    }
-    if (usesUserStages(record) && i === 9) row.append(el('p', userSummary(record)));
-    row.append(el('p', stage.basis));
-    if (stage.approval) row.append(el('p', `Approved exclusion: ${stage.approval}`));
-    stages.append(row);
+    const pieces = stage.kind === 'not-applicable' ? {}
+      : stage.value === null ? { unknown: 10 }
+      : { gain: round(stage.value / 10, 3), remaining: round(10 - stage.value / 10, 3) };
+    const basis = [el('p', stage.basis)];
+    if (stage.approval) basis.push(el('p', `Approved exclusion: ${stage.approval}`));
+    const metadata = usesUserStages(record) && i === 9 ? [userSummary(record)] : [];
+    stages.add(names[i], stageText(stage), bar(stageText(stage), pieces, 10), basis, metadata);
   });
-  target.append(stages);
+  target.append(stages.container);
   recordDetails(target, record);
 }
 
-function stageHeading(name, summary) {
-  const head = el('div', undefined, 'stage-heading');
-  head.append(el('h4', name), el('strong', summary));
-  return head;
+function stageList() {
+  const container = el('div', undefined, 'progress-stages');
+  let open;
+  let count = 0;
+
+  function setExpanded(stage, expanded) {
+    stage.description.hidden = !expanded;
+    stage.button.textContent = expanded ? '−' : '+';
+    stage.button.setAttribute('aria-expanded', String(expanded));
+    stage.button.setAttribute('aria-label', `${expanded ? 'Hide' : 'Show'} ${stage.name} description`);
+  }
+
+  return {
+    container,
+    add(name, score, track, basis, metadata = []) {
+      const row = el('section', undefined, 'stage-row');
+      const heading = el('div', undefined, 'stage-heading');
+      const button = el('button', undefined, 'stage-toggle');
+      const description = el('div', undefined, 'stage-description');
+      button.type = 'button';
+      description.id = `stage-description-${++count}`;
+      button.setAttribute('aria-controls', description.id);
+      const stage = { name, button, description };
+      setExpanded(stage, false);
+      button.addEventListener('click', () => {
+        const next = open !== stage;
+        if (open) setExpanded(open, false);
+        open = next ? stage : undefined;
+        if (open) setExpanded(open, true);
+      });
+
+      heading.append(el('h4', name), el('strong', score), button);
+      description.append(...basis);
+      row.append(heading, track, ...metadata.map((text) => el('p', text, 'stage-metadata')), description);
+      container.append(row);
+    },
+  };
 }
 
 function comparisonResult(target, first, last, resolution, duplicate) {
@@ -163,31 +193,31 @@ function comparisonResult(target, first, last, resolution, duplicate) {
     : `Final remaining: ${mark(last)}${actualRemaining}% (includes lost work).`));
   target.append(overview, legend(true));
 
-  const stages = el('div', undefined, 'progress-stages');
+  const stages = stageList();
   after.forEach((current, i) => {
     const previous = before[i];
     const parts = compare.rows[i];
     const estimate = previous.kind === 'estimated' || current.kind === 'estimated' ? '≈' : '';
-    const row = el('section', undefined, 'stage-row');
-    row.append(stageHeading(names[i], parts && !duplicate ? `${estimate}${signed(parts.difference)} pp` : '—'));
-    row.append(el('p', `${stageText(previous)} → ${stageText(current)}`));
-    if (previous.kind !== 'not-applicable' || current.kind !== 'not-applicable') {
-      row.append(bar(parts
-        ? `${parts.retained} retained, ${parts.gain} gained, ${parts.loss} lost, ${parts.remaining} remaining of 10 points`
-        : 'Stage change unassessed',
-        parts ? { retained: parts.retained, gain: parts.gain, loss: parts.loss, remaining: parts.remaining } : { unknown: 10 }, 10));
-    }
+    const difference = parts && !duplicate ? ` · ${estimate}${signed(parts.difference)} pp` : '';
+    const excluded = previous.kind === 'not-applicable' && current.kind === 'not-applicable';
+    const label = parts
+      ? `${parts.retained} retained, ${parts.gain} gained, ${parts.loss} lost, ${parts.remaining} remaining of 10 points`
+      : excluded ? 'Not applicable' : 'Stage change unassessed';
+    const track = bar(label, parts ? {
+      retained: parts.retained, gain: parts.gain, loss: parts.loss, remaining: parts.remaining,
+    } : excluded ? {} : { unknown: 10 }, 10);
+    const metadata = [];
     if (i === 9 && usesUserStages(last)) {
-      if (usesUserStages(first)) row.append(el('p', `Previous · ${userSummary(first)}`));
-      row.append(el('p', `Final · ${userSummary(last)}`));
+      if (usesUserStages(first)) metadata.push(`Previous · ${userSummary(first)}`);
+      metadata.push(`Final · ${userSummary(last)}`);
     }
-    row.append(el('p', `Previous basis: ${previous.basis}`), el('p', `Final basis: ${current.basis}`));
+    const basis = [el('p', `Previous basis: ${previous.basis}`), el('p', `Final basis: ${current.basis}`)];
     if (previous.approval || current.approval) {
-      row.append(el('p', [previous.approval, current.approval].filter(Boolean).join(' · ')));
+      basis.push(el('p', [previous.approval, current.approval].filter(Boolean).join(' · ')));
     }
-    stages.append(row);
+    stages.add(names[i], `${stageText(previous)} → ${stageText(current)}${difference}`, track, basis, metadata);
   });
-  target.append(stages);
+  target.append(stages.container);
   recordDetails(target, last);
 }
 
@@ -290,11 +320,12 @@ export function mountProgress(panel, data, goals, onSelect) {
   });
 
   return {
-    select(id, navigate) {
+    select(id) {
       panel.hidden = !softwareIds.includes(id);
-      if (panel.hidden) return;
+      if (panel.hidden) return null;
       software.value = id;
-      $('[data-progress-heading]').textContent = `${goals.get(id).title} progress`;
+      const heading = $('[data-progress-heading]');
+      heading.textContent = `${goals.get(id).title} progress`;
       history = historyFor(data.snapshots, id);
       const days = [...new Set(history.map(snapshotDay))];
       dates.replaceChildren(option('', 'Choose a recorded date'), ...days.map((date) => option(date, date)));
@@ -306,10 +337,7 @@ export function mountProgress(panel, data, goals, onSelect) {
       mode.value = 'single';
       preset = false;
       render();
-      if (navigate) {
-        $('[data-progress-heading]').focus({ preventScroll: true });
-        panel.scrollIntoView({ block: 'start' });
-      }
+      return heading;
     },
   };
 }

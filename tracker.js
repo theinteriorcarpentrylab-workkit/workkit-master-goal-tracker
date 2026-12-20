@@ -22,7 +22,30 @@ const graph = document.querySelector('#graph');
 const detailsPanel = document.querySelector('#goal-details');
 const details = document.querySelector('#details');
 const message = document.querySelector('#message');
-const mobileLayout = matchMedia('(max-width: 67.99rem)');
+const stickyMap = document.querySelector('#sticky-map');
+const nextActions = document.querySelector('.jump-link');
+
+function navigateTo(target) {
+  target.focus({ preventScroll: true });
+  const behavior = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+  const margin = Number.parseFloat(getComputedStyle(target).scrollMarginTop);
+  const top = target.getBoundingClientRect().top + window.scrollY - margin;
+  window.scrollTo({ top, behavior });
+}
+
+stickyMap.addEventListener('click', () => navigateTo(document.querySelector('#organization')));
+nextActions.addEventListener('click', (event) => {
+  event.preventDefault();
+  const target = document.querySelector('#next-actions h3');
+  if (!target) return;
+  target.tabIndex = -1;
+  navigateTo(target);
+});
+
+const mapObserver = new IntersectionObserver(([entry]) => {
+  stickyMap.hidden = entry.isIntersecting || entry.boundingClientRect.bottom > 0;
+});
+mapObserver.observe(graph);
 const dateFormat = new Intl.DateTimeFormat('en', {
   day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC',
 });
@@ -78,7 +101,7 @@ function render(data, progressData) {
     const value = completion ?? round(100 * assessedPoints / availablePoints);
     return [id, `${prefix}${value}%${completion === null ? ' recorded' : ''}`];
   }));
-  const diagram = mountGraph(document.querySelector('#diagram-viewport'), graph, data, (id) => select(id, true), captions);
+  const diagram = mountGraph(graph, data, (id) => select(id, true), captions);
   const progress = mountProgress(document.querySelector('#software-progress'), progressData, byId, (id) => select(id, true));
 
   function goalButton(id) {
@@ -143,16 +166,12 @@ function render(data, progressData) {
     if (related.length) addSection('Business connections', connectionList(related));
 
     detailsPanel.hidden = false;
-    detailsPanel.scrollTop = 0;
-    progress.select(id, navigate);
-    if (navigate && !captions.has(id) && mobileLayout.matches) {
-      heading.focus({ preventScroll: true });
-      detailsPanel.scrollIntoView({ block: 'start' });
-    }
+    const progressHeading = progress.select(id);
+    nextActions.hidden = Boolean(progressHeading);
+    if (navigate) navigateTo(progressHeading ?? heading);
   }
 
   select(data.goals.find((goal) => goal.id === 'factory')?.id ?? data.goals[0].id);
-  document.querySelector('.jump-link').hidden = false;
   message.hidden = true;
 }
 
