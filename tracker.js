@@ -1,3 +1,5 @@
+import { mountGraph } from './graph.js';
+
 const statusLabels = {
   unassessed: 'Unassessed',
   pending: 'Pending',
@@ -17,11 +19,8 @@ const detailFields = [
 const graph = document.querySelector('#graph');
 const detailsPanel = document.querySelector('#goal-details');
 const details = document.querySelector('#details');
-const connectionsPanel = document.querySelector('#relationships');
 const message = document.querySelector('#message');
 const mobileLayout = matchMedia('(max-width: 67.99rem)');
-const nodeButtons = new Map();
-const branches = new Map();
 const dateFormat = new Intl.DateTimeFormat('en', {
   day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC',
 });
@@ -56,25 +55,20 @@ function list(items, render = (item) => item) {
   return ul;
 }
 
-function setExpanded(branch, expanded) {
-  branch.tree.hidden = !expanded;
-  branch.toggle.setAttribute('aria-expanded', String(expanded));
-  branch.toggle.setAttribute('aria-label', `${expanded ? 'Collapse' : 'Expand'} ${branch.title}`);
-}
-
 function calendarDate(date) {
   return dateFormat.format(new Date(date + 'T00:00:00Z'));
 }
 
 function render(data) {
-  document.querySelector('#organization').textContent = data.organization;
+  const organization = document.querySelector('#organization');
+  const [brand, suffix] = data.organization.split(/ (?=Consultancy Services$)/);
+  organization.replaceChildren(element('span', brand));
+  if (suffix) organization.append(element('span', suffix, 'organization-suffix'));
   document.querySelector('#updated').textContent = `Last updated ${calendarDate(data.updatedOn)}`;
   document.querySelector('#market').textContent = `First target market · ${data.firstTargetMarket}`;
 
   const byId = new Map(data.goals.map((goal) => [goal.id, goal]));
-  const byParent = Map.groupBy(data.goals.toSorted((a, b) => a.order - b.order), (goal) => goal.parentId);
-  const roots = byParent.get(null);
-  let selectedId;
+  const diagram = mountGraph(document.querySelector('#diagram-viewport'), graph, data, (id) => select(id, true));
 
   function goalButton(id) {
     const button = makeButton(byId.get(id).title, 'connection-node');
@@ -97,13 +91,7 @@ function render(data) {
 
   function select(id, navigate = false) {
     const goal = byId.get(id);
-    for (let parent = goal.parentId; parent !== null; parent = byId.get(parent).parentId) {
-      const branch = branches.get(parent);
-      setExpanded(branch, true);
-    }
-    nodeButtons.get(selectedId)?.setAttribute('aria-pressed', 'false');
-    nodeButtons.get(id).setAttribute('aria-pressed', 'true');
-    selectedId = id;
+    diagram.select(id);
 
     const heading = element('h2', goal.title);
     heading.id = 'detail-heading';
@@ -151,50 +139,7 @@ function render(data) {
     }
   }
 
-  function treeItem(goal) {
-    const li = element('li');
-    const row = element('div', undefined, 'node-row');
-    const button = makeButton(undefined, 'node');
-    button.setAttribute('aria-pressed', 'false');
-    button.addEventListener('click', () => select(goal.id, true));
-    const progress = goal.progress === null ? '' : ` · ${goal.progress}%`;
-    const state = element('span', statusLabels[goal.status] + progress, 'node-status');
-    state.dataset.status = goal.status;
-    button.append(element('span', goal.title, 'node-title'), state);
-    nodeButtons.set(goal.id, button);
-    li.append(row);
-    row.append(button);
-
-    const children = byParent.get(goal.id);
-    if (children?.length) {
-      const tree = element('ul', undefined, 'branch');
-      tree.id = `branch-${goal.id}`;
-      const toggle = makeButton(undefined, 'toggle');
-      const icon = element('span', '⌄');
-      icon.setAttribute('aria-hidden', 'true');
-      toggle.append(icon);
-      toggle.setAttribute('aria-controls', tree.id);
-      const branch = { tree, toggle, title: goal.title };
-      branches.set(goal.id, branch);
-      setExpanded(branch, true);
-      toggle.addEventListener('click', () => setExpanded(branch, tree.hidden));
-      row.append(toggle);
-      tree.append(...children.map(treeItem));
-      li.append(tree);
-    }
-    return li;
-  }
-
-  for (const root of roots) {
-    const ul = element('ul', undefined, 'tree');
-    ul.append(treeItem(root));
-    graph.append(ul);
-  }
-  select(roots[0].id);
-  if (data.connections.length) {
-    document.querySelector('#connections').append(connectionList(data.connections));
-    connectionsPanel.hidden = false;
-  }
+  select(data.goals.find((goal) => goal.id === 'factory')?.id ?? data.goals[0].id);
   document.querySelector('.jump-link').hidden = false;
   message.hidden = true;
 }

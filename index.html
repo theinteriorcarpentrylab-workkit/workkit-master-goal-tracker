@@ -22,16 +22,19 @@
     <main class="workspace">
       <section class="panel map-panel" aria-labelledby="map-heading" id="goal-map">
         <div class="section-header">
-          <h2 id="map-heading">Goal map</h2>
-          <p>Select a goal to see its plan and progress.</p>
+          <h2 id="map-heading">Goal flowchart</h2>
+          <div class="map-tools" aria-label="Flowchart zoom">
+            <button type="button" data-view="out" aria-label="Zoom out">−</button>
+            <output aria-label="Zoom level">100%</output>
+            <button type="button" data-view="in" aria-label="Zoom in">+</button>
+            <button type="button" data-view="fit">Fit All</button>
+          </div>
         </div>
+        <p id="map-help" class="map-help">Drag to pan in any direction. Pinch or use the zoom buttons.</p>
         <p id="message" role="status">Loading the goal map…</p>
-        <div id="graph" class="graph"></div>
-        <section class="relationships" id="relationships" aria-labelledby="relationships-heading" hidden>
-          <h3 id="relationships-heading">Business connections</h3>
-          <p>Conceptual relationships</p>
-          <div id="connections"></div>
-        </section>
+        <div id="diagram-viewport" class="diagram-viewport" tabindex="0" role="region" aria-label="Interactive goal flowchart" aria-describedby="map-help">
+          <div id="graph" class="diagram-scene"></div>
+        </div>
       </section>
       <section class="panel detail-panel" aria-labelledby="detail-heading" id="goal-details" hidden>
         <a class="back-link" href="#goal-map">Back to goal map</a>
