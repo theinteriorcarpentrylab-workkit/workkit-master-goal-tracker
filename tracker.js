@@ -34,6 +34,9 @@ function navigateTo(target) {
 }
 
 stickyMap.addEventListener('click', () => navigateTo(document.querySelector('#organization')));
+document.querySelector('#open-annual-plan').addEventListener('click', () => {
+  navigateTo(document.querySelector('#annual-plan-heading'));
+});
 nextActions.addEventListener('click', (event) => {
   event.preventDefault();
   const target = document.querySelector('#next-actions h3');

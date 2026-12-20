@@ -6,13 +6,18 @@
   <meta name="robots" content="noindex, nofollow">
   <title>Master Goal Tracker</title>
   <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./annual-plan.css">
   <script type="module" src="./tracker.js"></script>
+  <script type="module" src="./annual-plan.js"></script>
 </head>
 <body>
   <button type="button" id="sticky-map" class="sticky-map" hidden>MASTER GOAL MAP</button>
   <main class="frame workspace">
       <section class="panel map-panel" aria-labelledby="organization" id="goal-map">
-        <h1 class="organization" id="organization" tabindex="-1">Hopes N Heights Consultancy Services</h1>
+        <header class="goal-map-header">
+          <h1 class="organization" id="organization" tabindex="-1">Hopes N Heights Consultancy Services</h1>
+          <button type="button" id="open-annual-plan" class="open-annual-plan">CLICK TO SEE ONE YEAR PLAN</button>
+        </header>
         <p id="message" role="status">Loading the goal map…</p>
         <div id="graph" class="diagram-scene"></div>
         <div class="map-context">
@@ -58,6 +63,13 @@
       </section>
       <section class="panel detail-panel" aria-labelledby="detail-heading" id="goal-details" hidden>
         <div id="details"></div>
+      </section>
+      <section class="panel annual-plan" id="annual-plan" aria-labelledby="annual-plan-heading">
+        <h2 id="annual-plan-heading" tabindex="-1">ONE YEAR MASTER PLAN</h2>
+        <p class="annual-plan-period">JANUARY – DECEMBER 2027</p>
+        <div id="annual-plan-chart" aria-busy="true">
+          <p role="status">Loading the annual plan…</p>
+        </div>
       </section>
   </main>
   <noscript>Enable JavaScript to view the goal map.</noscript>

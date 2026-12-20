@@ -1,0 +1,227 @@
+{
+  "year": 2027,
+  "phases": [
+    {
+      "startMonth": 1,
+      "endMonth": 6,
+      "title": "Software Development & Network Building"
+    },
+    {
+      "startMonth": 7,
+      "endMonth": 12,
+      "title": "Network Expansion & Factory Setup"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "software-development",
+      "name": "Software Development",
+      "unit": "percent",
+      "description": "Cumulative completion of planned software development.",
+      "startMonth": 1,
+      "annualTarget": 100,
+      "monthlyTargets": [50, 80, 90, 100, 100, 100, 100, 100, 100, 100, 100, 100],
+      "verifiedActuals": [null, null, null, null, null, null, null, null, null, null, null, null]
+    },
+    {
+      "id": "professional-onboarding",
+      "name": "Professional Onboarding",
+      "unit": "count",
+      "description": "Cumulative number of professionals onboarded.",
+      "startMonth": 1,
+      "annualTarget": 500,
+      "monthlyTargets": [0, 25, 50, 100, 150, 200, 250, 300, 350, 400, 450, 500],
+      "verifiedActuals": [null, null, null, null, null, null, null, null, null, null, null, null]
+    },
+    {
+      "id": "customer-onboarding",
+      "name": "Customer Onboarding",
+      "unit": "count",
+      "description": "Cumulative number of customers onboarded.",
+      "startMonth": 1,
+      "annualTarget": 500,
+      "monthlyTargets": [0, 5, 15, 30, 60, 100, 150, 200, 250, 300, 400, 500],
+      "verifiedActuals": [null, null, null, null, null, null, null, null, null, null, null, null]
+    },
+    {
+      "id": "factory-planning",
+      "name": "Factory Planning",
+      "unit": "percent",
+      "description": "Completion of the factory setup plan.",
+      "startMonth": 7,
+      "annualTarget": 100,
+      "monthlyTargets": [null, null, null, null, null, null, 80, 100, 100, 100, 100, 100],
+      "verifiedActuals": [null, null, null, null, null, null, null, null, null, null, null, null]
+    },
+    {
+      "id": "capital-arrangement",
+      "name": "Capital Arrangement",
+      "unit": "percent",
+      "description": "Progress arranging capital for setup.",
+      "startMonth": 7,
+      "annualTarget": 100,
+      "monthlyTargets": [null, null, null, null, null, null, 20, 50, 100, 100, 100, 100],
+      "verifiedActuals": [null, null, null, null, null, null, null, null, null, null, null, null]
+    },
+    {
+      "id": "bank-loan",
+      "name": "Bank Loan",
+      "unit": "percent",
+      "description": "Progress toward arranging bank financing.",
+      "startMonth": 7,
+      "annualTarget": 100,
+      "monthlyTargets": [null, null, null, null, null, null, 10, 30, 60, 100, 100, 100],
+      "verifiedActuals": [null, null, null, null, null, null, null, null, null, null, null, null]
+    },
+    {
+      "id": "factory-space",
+      "name": "Factory Space",
+      "unit": "percent",
+      "description": "Progress toward securing the factory space.",
+      "startMonth": 7,
+      "annualTarget": 100,
+      "monthlyTargets": [null, null, null, null, null, null, 50, 100, 100, 100, 100, 100],
+      "verifiedActuals": [null, null, null, null, null, null, null, null, null, null, null, null]
+    },
+    {
+      "id": "legal-permissions",
+      "name": "Legal Permissions",
+      "unit": "percent",
+      "description": "Progress obtaining required permissions.",
+      "startMonth": 7,
+      "annualTarget": 100,
+      "monthlyTargets": [null, null, null, null, null, null, 10, 30, 60, 100, 100, 100],
+      "verifiedActuals": [null, null, null, null, null, null, null, null, null, null, null, null]
+    },
+    {
+      "id": "infrastructure",
+      "name": "Infrastructure",
+      "unit": "percent",
+      "description": "Completion of factory infrastructure work.",
+      "startMonth": 7,
+      "annualTarget": 100,
+      "monthlyTargets": [null, null, null, null, null, null, 0, 10, 40, 80, 100, 100],
+      "verifiedActuals": [null, null, null, null, null, null, null, null, null, null, null, null]
+    },
+    {
+      "id": "electricity-utilities",
+      "name": "Electricity & Utilities",
+      "unit": "percent",
+      "description": "Completion of electricity and utility setup.",
+      "startMonth": 7,
+      "annualTarget": 100,
+      "monthlyTargets": [null, null, null, null, null, null, 0, 0, 20, 60, 100, 100],
+      "verifiedActuals": [null, null, null, null, null, null, null, null, null, null, null, null]
+    },
+    {
+      "id": "machinery-purchase",
+      "name": "Machinery Purchase",
+      "unit": "percent",
+      "description": "Completion of machinery procurement.",
+      "startMonth": 7,
+      "annualTarget": 100,
+      "monthlyTargets": [null, null, null, null, null, null, 0, 10, 30, 70, 100, 100],
+      "verifiedActuals": [null, null, null, null, null, null, null, null, null, null, null, null]
+    },
+    {
+      "id": "machine-installation",
+      "name": "Machine Installation",
+      "unit": "percent",
+      "description": "Completion of machinery installation.",
+      "startMonth": 7,
+      "annualTarget": 100,
+      "monthlyTargets": [null, null, null, null, null, null, 0, 0, 0, 0, 40, 100],
+      "verifiedActuals": [null, null, null, null, null, null, null, null, null, null, null, null]
+    },
+    {
+      "id": "staff-recruitment",
+      "name": "Staff Recruitment",
+      "unit": "percent",
+      "description": "Completion of factory recruitment.",
+      "startMonth": 7,
+      "annualTarget": 100,
+      "monthlyTargets": [null, null, null, null, null, null, 0, 0, 10, 30, 70, 100],
+      "verifiedActuals": [null, null, null, null, null, null, null, null, null, null, null, null]
+    },
+    {
+      "id": "raw-material-suppliers",
+      "name": "Raw Material & Suppliers",
+      "unit": "percent",
+      "description": "Progress arranging materials and suppliers.",
+      "startMonth": 7,
+      "annualTarget": 100,
+      "monthlyTargets": [null, null, null, null, null, null, 10, 30, 50, 80, 100, 100],
+      "verifiedActuals": [null, null, null, null, null, null, null, null, null, null, null, null]
+    },
+    {
+      "id": "trial-production",
+      "name": "Trial Production",
+      "unit": "percent",
+      "description": "Completion of trial production.",
+      "startMonth": 7,
+      "annualTarget": 100,
+      "monthlyTargets": [null, null, null, null, null, null, 0, 0, 0, 0, 0, 100],
+      "verifiedActuals": [null, null, null, null, null, null, null, null, null, null, null, null]
+    },
+    {
+      "id": "professional-engagement",
+      "name": "Professional Engagement",
+      "unit": "percent",
+      "description": "Progress on planned professional engagement activities.",
+      "startMonth": 1,
+      "annualTarget": null,
+      "monthlyTargets": [null, null, null, null, null, null, null, null, null, null, null, null],
+      "verifiedActuals": [null, null, null, null, null, null, null, null, null, null, null, null]
+    },
+    {
+      "id": "business-lead-generation",
+      "name": "Business Lead Generation",
+      "unit": "count",
+      "description": "Cumulative number of business leads generated.",
+      "startMonth": 1,
+      "annualTarget": null,
+      "monthlyTargets": [null, null, null, null, null, null, null, null, null, null, null, null],
+      "verifiedActuals": [null, null, null, null, null, null, null, null, null, null, null, null]
+    },
+    {
+      "id": "market-demand-analysis",
+      "name": "Market Demand Analysis",
+      "unit": "percent",
+      "description": "Completion of market demand analysis.",
+      "startMonth": 1,
+      "annualTarget": null,
+      "monthlyTargets": [null, null, null, null, null, null, null, null, null, null, null, null],
+      "verifiedActuals": [null, null, null, null, null, null, null, null, null, null, null, null]
+    },
+    {
+      "id": "consultancy-execution",
+      "name": "Consultancy & Execution",
+      "unit": "percent",
+      "description": "Progress on consultancy and execution activities.",
+      "startMonth": 1,
+      "annualTarget": null,
+      "monthlyTargets": [null, null, null, null, null, null, null, null, null, null, null, null],
+      "verifiedActuals": [null, null, null, null, null, null, null, null, null, null, null, null]
+    },
+    {
+      "id": "furniture-order-network",
+      "name": "Furniture Order Network",
+      "unit": "count",
+      "description": "Cumulative number of participants in the furniture order network.",
+      "startMonth": 1,
+      "annualTarget": null,
+      "monthlyTargets": [null, null, null, null, null, null, null, null, null, null, null, null],
+      "verifiedActuals": [null, null, null, null, null, null, null, null, null, null, null, null]
+    },
+    {
+      "id": "dealer-distribution",
+      "name": "Dealer & Distribution",
+      "unit": "count",
+      "description": "Cumulative number of dealer and distribution partners.",
+      "startMonth": 1,
+      "annualTarget": null,
+      "monthlyTargets": [null, null, null, null, null, null, null, null, null, null, null, null],
+      "verifiedActuals": [null, null, null, null, null, null, null, null, null, null, null, null]
+    }
+  ]
+}
