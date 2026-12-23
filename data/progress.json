@@ -58,7 +58,7 @@
         }
       ],
       "overall": {
-        "assessedPoints": 61.0,
+        "assessedPoints": 61,
         "availablePoints": 100,
         "assessedStages": 8,
         "completion": null
@@ -219,7 +219,7 @@
         }
       ],
       "overall": {
-        "assessedPoints": 29.0,
+        "assessedPoints": 29,
         "availablePoints": 100,
         "assessedStages": 5,
         "completion": null
@@ -379,7 +379,7 @@
         }
       ],
       "overall": {
-        "assessedPoints": 41.0,
+        "assessedPoints": 41,
         "availablePoints": 100,
         "assessedStages": 6,
         "completion": null
@@ -1144,6 +1144,88 @@
       "notes": [
         "Stage estimates are approximate. Unknown stages are excluded from measured progress and keep the overall assessment incomplete.",
         "Revised framework applied on 2026-12-20T12:58:53+05:30. Existing assessment evidence was carried forward from 2026-12-20T12:28:23+05:30; changes in recorded points are caused by the stage weighting, not by new work."
+      ],
+      "stageVersion": "public-users-v2",
+      "uniqueUsers": null
+    },
+    {
+      "softwareId": "billing",
+      "assessedAt": "2026-12-23T10:00:00+05:30",
+      "stages": [
+        {
+          "kind": "estimated",
+          "value": 95,
+          "basis": "Release source pinned and integrated into main."
+        },
+        {
+          "kind": "estimated",
+          "value": 90,
+          "basis": "Billing UI corrections merged; final device acceptance remains."
+        },
+        {
+          "kind": "estimated",
+          "value": 95,
+          "basis": "Three modules and revision and PDF fixes integrated."
+        },
+        {
+          "kind": "estimated",
+          "value": 75,
+          "basis": "Offline backup and access evidence retained; broader acceptance pending."
+        },
+        {
+          "kind": "estimated",
+          "value": 85,
+          "basis": "Automated tests and owner physical PDF download passed; remaining device checks pending."
+        },
+        {
+          "kind": "estimated",
+          "value": 95,
+          "basis": "Version 0.6.9 AAB uploaded to Play closed testing per owner evidence; final artifact evidence pending."
+        },
+        {
+          "kind": "assessed",
+          "value": 100,
+          "basis": "Earlier website is live; latest version deployment remains unverified."
+        },
+        {
+          "kind": "estimated",
+          "value": 50,
+          "basis": "Listing and closed testing release submitted for review; 14-day testing and production approval pending."
+        },
+        {
+          "kind": "estimated",
+          "value": 25,
+          "basis": "Earlier PhonePe release reported in review; latest status unverified."
+        },
+        {
+          "kind": "unassessed",
+          "value": null,
+          "basis": "No verified deduplicated user count."
+        }
+      ],
+      "overall": {
+        "assessedPoints": 71,
+        "availablePoints": 100,
+        "assessedStages": 9,
+        "completion": null
+      },
+      "evidence": [
+        "Integrated release and owner-reported closed testing submission; earlier website availability retained."
+      ],
+      "completedWork": [
+        "Release merge, Android PDF fix, AAB upload and Play listing submission."
+      ],
+      "remainingWork": [
+        "Latest website deployment, final device checks, closed testing, production approval, PhonePe status and user count."
+      ],
+      "nextActions": [
+        "Verify and release latest website; recruit testers and complete closed testing."
+      ],
+      "blockers": [
+        "Google review and production access pending; latest website version unverified."
+      ],
+      "notes": [
+        "Stage scores are approximate manual estimates, not release acceptance. Assessment time is approximate. Unknown user count keeps overall completion unassessed."
       ],
       "stageVersion": "public-users-v2",
       "uniqueUsers": null
